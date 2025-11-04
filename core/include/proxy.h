@@ -1,7 +1,7 @@
 #ifndef PROXY_H
 #define PROXY_H
 
-#include <stddef.h>  // For size_t
+#include <stddef.h> // For size_t
 #include "balancer.h"
 #include "event_loop.h"
 

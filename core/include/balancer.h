@@ -2,7 +2,7 @@
 #define BALANCER_H
 
 #include <stdint.h>
-#include <stddef.h>  // For size_t
+#include <stddef.h> // For size_t
 
 /**
  * Load balancing strategies

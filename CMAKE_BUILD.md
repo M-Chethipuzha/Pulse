@@ -94,11 +94,13 @@ build/
 ## Troubleshooting
 
 ### pthread not found
+
 ```bash
 sudo apt-get install libpthread-stubs0-dev
 ```
 
 ### CMake version too old
+
 ```bash
 # Install newer CMake
 sudo apt-get install cmake
@@ -106,7 +108,9 @@ sudo apt-get install cmake
 ```
 
 ### Compiler errors
+
 Ensure you have GCC 7+ or Clang 5+:
+
 ```bash
 gcc --version
 clang --version

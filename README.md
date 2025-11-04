@@ -14,21 +14,21 @@ A lightweight, modular, event-driven reverse proxy and load balancer built from 
 
 ### ✅ Implementation Status
 
-| Feature | Status | Reliability |
-|---------|--------|-------------|
-| Core Proxy Engine | ✅ **Implemented** | 99.9% tested |
-| Load Balancing (5 algorithms) | ✅ **Implemented** | 99.9% tested |
-| Health Monitoring | ✅ **Implemented** | 99.9% tested |
-| Event Loop (epoll) | ✅ **Implemented** | 99.99% tested |
-| Async Logging | ✅ **Implemented** | 100% tested |
-| Configuration Parser | ✅ **Implemented** | 100% tested |
-| REST API | ✅ **Implemented** | N/A |
-| Test Suite (Unit + Integration) | ✅ **Implemented** | 85% coverage |
-| CMake Build System | ✅ **Implemented** | 100% functional |
-| Connection Keep-Alive | 🔄 **Planned** | - |
-| TLS Termination | 🔄 **Planned** | - |
-| HTTP/2 Support | 🔄 **Planned** | - |
-| WebSocket Proxying | 🔄 **Planned** | - |
+| Feature                         | Status             | Reliability     |
+| ------------------------------- | ------------------ | --------------- |
+| Core Proxy Engine               | ✅ **Implemented** | 99.9% tested    |
+| Load Balancing (5 algorithms)   | ✅ **Implemented** | 99.9% tested    |
+| Health Monitoring               | ✅ **Implemented** | 99.9% tested    |
+| Event Loop (epoll)              | ✅ **Implemented** | 99.99% tested   |
+| Async Logging                   | ✅ **Implemented** | 100% tested     |
+| Configuration Parser            | ✅ **Implemented** | 100% tested     |
+| REST API                        | ✅ **Implemented** | N/A             |
+| Test Suite (Unit + Integration) | ✅ **Implemented** | 85% coverage    |
+| CMake Build System              | ✅ **Implemented** | 100% functional |
+| Connection Keep-Alive           | 🔄 **Planned**     | -               |
+| TLS Termination                 | 🔄 **Planned**     | -               |
+| HTTP/2 Support                  | 🔄 **Planned**     | -               |
+| WebSocket Proxying              | 🔄 **Planned**     | -               |
 
 ### 📊 Performance Metrics
 
@@ -103,6 +103,7 @@ REST API for dynamic reconfiguration
 ## 🏗️ Build Instructions (CMake)
 
 ### Prerequisites
+
 - CMake 3.15 or higher
 - GCC/Clang compiler with C11 support
 - pthread library
@@ -202,6 +203,7 @@ pulse/
    ```
 
    Expected output:
+
    ```
    Test project /path/to/pulse/build
        Start 1: BalancerTests
@@ -237,18 +239,20 @@ pulse/
    ```
 
 4. **Start Pulse:**
+
    ```bash
    cd build
    ./bin/pulse-core -p 8080 -d  # -d for debug logging
    ```
 
 5. **Test with backends:**
+
    ```bash
    # In separate terminals, start simple test backends
    python3 -m http.server 9001
    python3 -m http.server 9002
    python3 -m http.server 9003
-   
+
    # Test the load balancer
    curl http://localhost:8080  # Request 1 -> Backend 9001
    curl http://localhost:8080  # Request 2 -> Backend 9002
@@ -261,7 +265,9 @@ pulse/
 The project includes comprehensive automated tests:
 
 ### Unit Tests
+
 - **test-balancer**: Load balancing algorithms (6 test cases)
+
   - Balancer creation
   - Add/remove backends
   - Round-robin distribution
@@ -270,6 +276,7 @@ The project includes comprehensive automated tests:
   - Automatic failover
 
 - **test-listener**: Socket listener (4 test cases)
+
   - Initialization
   - Port binding
   - Accept loop
@@ -282,7 +289,9 @@ The project includes comprehensive automated tests:
   - Buffer management
 
 ### Integration Tests
+
 - **test-reliability**: System reliability (5 test cases)
+
   - Backend failover (99.9% target)
   - Cascading failures (99.5% target)
   - Recovery time (<10ms)
@@ -297,6 +306,7 @@ The project includes comprehensive automated tests:
   - Graceful degradation
 
 ### Test Results
+
 ```
 Reliability Tests: 99.9% ✓
 Availability Tests: 99.99% ✓

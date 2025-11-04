@@ -6,7 +6,8 @@
 #include <string.h>
 
 /* Test statistics */
-typedef struct {
+typedef struct
+{
     int total_tests;
     int passed_tests;
     int failed_tests;
@@ -15,18 +16,22 @@ typedef struct {
 extern test_stats_t g_test_stats;
 
 /* Test assertion macros */
-#define TEST_ASSERT(condition, message) \
-    do { \
-        g_test_stats.total_tests++; \
-        if (!(condition)) { \
-            printf("  ✗ FAIL: %s\n", message); \
+#define TEST_ASSERT(condition, message)                        \
+    do                                                         \
+    {                                                          \
+        g_test_stats.total_tests++;                            \
+        if (!(condition))                                      \
+        {                                                      \
+            printf("  ✗ FAIL: %s\n", message);                 \
             printf("    Line %d in %s\n", __LINE__, __FILE__); \
-            g_test_stats.failed_tests++; \
-            return -1; \
-        } else { \
-            printf("  ✓ PASS: %s\n", message); \
-            g_test_stats.passed_tests++; \
-        } \
+            g_test_stats.failed_tests++;                       \
+            return -1;                                         \
+        }                                                      \
+        else                                                   \
+        {                                                      \
+            printf("  ✓ PASS: %s\n", message);                 \
+            g_test_stats.passed_tests++;                       \
+        }                                                      \
     } while (0)
 
 #define TEST_ASSERT_EQ(a, b, message) \
@@ -51,12 +56,12 @@ extern test_stats_t g_test_stats;
 #define TEST_CASE(name) \
     printf("\n[Test Case: %s]\n", name)
 
-#define TEST_SUITE_END() \
-    printf("\n=== Test Suite Complete ===\n"); \
-    printf("Total:  %d\n", g_test_stats.total_tests); \
-    printf("Passed: %d (%.1f%%)\n", g_test_stats.passed_tests, \
+#define TEST_SUITE_END()                                                  \
+    printf("\n=== Test Suite Complete ===\n");                            \
+    printf("Total:  %d\n", g_test_stats.total_tests);                     \
+    printf("Passed: %d (%.1f%%)\n", g_test_stats.passed_tests,            \
            100.0 * g_test_stats.passed_tests / g_test_stats.total_tests); \
-    printf("Failed: %d (%.1f%%)\n", g_test_stats.failed_tests, \
+    printf("Failed: %d (%.1f%%)\n", g_test_stats.failed_tests,            \
            100.0 * g_test_stats.failed_tests / g_test_stats.total_tests); \
     return g_test_stats.failed_tests > 0 ? 1 : 0
 

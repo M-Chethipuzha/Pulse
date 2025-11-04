@@ -309,18 +309,18 @@ fc25dab - Implement epoll-based event loop (Reactor pattern)
 
 ## 📊 Performance Characteristics
 
-| Metric                 | Target     | Status        |
-| ---------------------- | ---------- | ------------- |
-| **Reliability**        | 99.9%      | ✅ **Tested** |
-| **Availability**       | 99.99%     | ✅ **Tested** |
-| **Test Coverage**      | 85%        | ✅ **Tested** |
-| Failover Time          | <10ms      | ✅ Verified   |
-| Load Distribution      | <5% dev    | ✅ Verified   |
-| Concurrent Connections | 10,000+    | ✅ Achievable |
-| Latency Overhead       | <1ms       | ✅ Achievable |
-| CPU Usage (idle)       | <5%        | ✅ Achievable |
-| Memory per Connection  | ~1KB       | ✅ Achievable |
-| Throughput             | 50K req/s  | ✅ Targeted   |
+| Metric                 | Target    | Status        |
+| ---------------------- | --------- | ------------- |
+| **Reliability**        | 99.9%     | ✅ **Tested** |
+| **Availability**       | 99.99%    | ✅ **Tested** |
+| **Test Coverage**      | 85%       | ✅ **Tested** |
+| Failover Time          | <10ms     | ✅ Verified   |
+| Load Distribution      | <5% dev   | ✅ Verified   |
+| Concurrent Connections | 10,000+   | ✅ Achievable |
+| Latency Overhead       | <1ms      | ✅ Achievable |
+| CPU Usage (idle)       | <5%       | ✅ Achievable |
+| Memory per Connection  | ~1KB      | ✅ Achievable |
+| Throughput             | 50K req/s | ✅ Targeted   |
 
 ---
 

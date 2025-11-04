@@ -92,6 +92,7 @@ chmod +x build.sh
 ```
 
 Expected output:
+
 ```
 ╔════════════════════════════════════════════════════════════╗
 ║         Pulse Load Balancer - Build & Test                ║
@@ -170,6 +171,7 @@ ctest --output-on-failure
 ```
 
 Expected output:
+
 ```
 Test project /path/to/pulse/build
     Start 1: test-balancer
@@ -382,7 +384,7 @@ docker logs -f pulse
 #### Docker Compose
 
 ```yaml
-version: '3.8'
+version: "3.8"
 
 services:
   pulse:
@@ -395,7 +397,7 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '2'
+          cpus: "2"
           memory: 512M
 
   backend1:
@@ -415,6 +417,7 @@ services:
 ```
 
 Run with:
+
 ```bash
 docker-compose up -d
 ```
@@ -441,27 +444,27 @@ spec:
         app: pulse-lb
     spec:
       containers:
-      - name: pulse
-        image: pulse:latest
-        ports:
-        - containerPort: 8080
-        resources:
-          requests:
-            cpu: 500m
-            memory: 256Mi
-          limits:
-            cpu: 2000m
-            memory: 512Mi
-        livenessProbe:
-          tcpSocket:
-            port: 8080
-          initialDelaySeconds: 5
-          periodSeconds: 10
-        readinessProbe:
-          tcpSocket:
-            port: 8080
-          initialDelaySeconds: 5
-          periodSeconds: 5
+        - name: pulse
+          image: pulse:latest
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 500m
+              memory: 256Mi
+            limits:
+              cpu: 2000m
+              memory: 512Mi
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
 ```
 
 #### Service
@@ -476,12 +479,13 @@ spec:
   selector:
     app: pulse-lb
   ports:
-  - protocol: TCP
-    port: 80
-    targetPort: 8080
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
 ```
 
 Deploy:
+
 ```bash
 kubectl apply -f deployment.yaml
 kubectl apply -f service.yaml
@@ -551,15 +555,15 @@ Options:
 # /etc/pulse/config.yaml
 listen_port: 8080
 listen_address: "0.0.0.0"
-strategy: round_robin  # round_robin, least_conn, weighted, ip_hash, random
+strategy: round_robin # round_robin, least_conn, weighted, ip_hash, random
 
 # Health checking
-health_check_interval: 5  # seconds
-health_check_timeout: 2   # seconds
-health_check_type: tcp    # tcp or http
+health_check_interval: 5 # seconds
+health_check_timeout: 2 # seconds
+health_check_type: tcp # tcp or http
 
 # Logging
-log_level: info           # debug, info, warn, error
+log_level: info # debug, info, warn, error
 log_file: /var/log/pulse/pulse.log
 
 # Performance
@@ -572,14 +576,14 @@ backends:
   - address: 192.168.1.10
     port: 8080
     weight: 1
-    
+
   - address: 192.168.1.11
     port: 8080
     weight: 1
-    
+
   - address: 192.168.1.12
     port: 8080
-    weight: 2  # This backend gets 2x traffic
+    weight: 2 # This backend gets 2x traffic
 ```
 
 ---
@@ -589,6 +593,7 @@ backends:
 ### Build Errors
 
 **Error**: `CMake not found`
+
 ```bash
 # Install CMake
 sudo apt-get install cmake  # Ubuntu
@@ -596,12 +601,14 @@ sudo dnf install cmake      # CentOS
 ```
 
 **Error**: `pthread library not found`
+
 ```bash
 # Install pthread
 sudo apt-get install libpthread-stubs0-dev
 ```
 
 **Error**: `Permission denied` when binding to port 80
+
 ```bash
 # Option 1: Use sudo
 sudo ./pulse-core -p 80
@@ -613,6 +620,7 @@ sudo setcap 'cap_net_bind_service=+ep' ./pulse-core
 ### Runtime Errors
 
 **Error**: `Cannot connect to backend`
+
 ```bash
 # Check backends are running
 netstat -tuln | grep 9001
@@ -622,6 +630,7 @@ sudo iptables -L | grep 9001
 ```
 
 **Error**: `Too many open files`
+
 ```bash
 # Increase limits
 ulimit -n 65536
@@ -634,6 +643,7 @@ ulimit -n 65536
 ### Performance Issues
 
 **Symptom**: High latency
+
 ```bash
 # Check backend health
 curl http://localhost:8081/api/backends
@@ -645,6 +655,7 @@ iostat -x 1
 ```
 
 **Symptom**: Low throughput
+
 ```bash
 # Increase worker threads in config
 worker_threads: 8
@@ -679,10 +690,10 @@ sudo sysctl -w net.ipv4.tcp_tw_reuse=1
 
 ```yaml
 # High-performance config
-worker_threads: 16          # Match CPU cores
-max_connections: 50000      # Increase for high traffic
-buffer_size: 16384          # Larger buffers for throughput
-health_check_interval: 10   # Less frequent checks
+worker_threads: 16 # Match CPU cores
+max_connections: 50000 # Increase for high traffic
+buffer_size: 16384 # Larger buffers for throughput
+health_check_interval: 10 # Less frequent checks
 ```
 
 ---

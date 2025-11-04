@@ -2,7 +2,7 @@
 #define CONFIG_H
 
 #include <stdint.h>
-#include <stddef.h>  // For size_t
+#include <stddef.h> // For size_t
 
 #define MAX_BACKENDS 256
 #define MAX_ADDRESS_LENGTH 256
