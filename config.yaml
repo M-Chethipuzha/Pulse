@@ -1,0 +1,18 @@
+listeners:
+  - port: 8080
+    mode: http
+
+backends:
+  - address: 127.0.0.1:9001
+    weight: 2
+  - address: 127.0.0.1:9002
+    weight: 1
+  - address: 127.0.0.1:9003
+    weight: 1
+
+strategy: round_robin
+
+health_check:
+  interval: 5s
+  timeout: 2s
+  mode: tcp
