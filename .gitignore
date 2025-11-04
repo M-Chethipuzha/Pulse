@@ -28,3 +28,9 @@ Thumbs.db
 
 # Configuration (keep example)
 !config.yaml
+
+
+# Miscellaneous
+PROJECT_SUMMARY.md
+ROADMAP.md
+CONTRIBUTING.md
