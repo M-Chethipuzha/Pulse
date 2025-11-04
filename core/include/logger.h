@@ -2,6 +2,7 @@
 #define LOGGER_H
 
 #include <stdarg.h>
+#include <stddef.h>  // For size_t
 
 /**
  * Log levels

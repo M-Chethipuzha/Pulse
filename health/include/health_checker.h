@@ -2,6 +2,8 @@
 #define HEALTH_CHECKER_H
 
 #include <stdint.h>
+#include <stddef.h>  // For size_t
+#include <pthread.h> // For pthread_t
 #include <time.h>
 
 /**
