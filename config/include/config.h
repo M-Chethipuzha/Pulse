@@ -9,7 +9,8 @@
 /**
  * Load balancing strategy
  */
-typedef enum {
+typedef enum
+{
     CONFIG_STRATEGY_ROUND_ROBIN,
     CONFIG_STRATEGY_LEAST_CONNECTIONS,
     CONFIG_STRATEGY_WEIGHTED,
@@ -20,7 +21,8 @@ typedef enum {
 /**
  * Backend configuration
  */
-typedef struct {
+typedef struct
+{
     char address[MAX_ADDRESS_LENGTH];
     uint16_t port;
     uint32_t weight;
@@ -29,7 +31,8 @@ typedef struct {
 /**
  * Listener configuration
  */
-typedef struct {
+typedef struct
+{
     uint16_t port;
     char mode[16]; // "http" or "tcp"
 } config_listener_t;
@@ -37,16 +40,18 @@ typedef struct {
 /**
  * Health check configuration
  */
-typedef struct {
-    uint32_t interval_sec;  // Interval in seconds
-    uint32_t timeout_sec;   // Timeout in seconds
-    char mode[16];          // "tcp" or "http"
+typedef struct
+{
+    uint32_t interval_sec; // Interval in seconds
+    uint32_t timeout_sec;  // Timeout in seconds
+    char mode[16];         // "tcp" or "http"
 } config_health_check_t;
 
 /**
  * Main configuration structure
  */
-typedef struct {
+typedef struct
+{
     config_listener_t listener;
     config_backend_t backends[MAX_BACKENDS];
     size_t backend_count;
@@ -56,7 +61,7 @@ typedef struct {
 
 /**
  * Load configuration from file
- * 
+ *
  * @param filename Configuration file path (YAML or JSON)
  * @param config Output configuration structure
  * @return 0 on success, -1 on error
@@ -65,7 +70,7 @@ int config_load(const char *filename, pulse_config_t *config);
 
 /**
  * Validate configuration
- * 
+ *
  * @param config Configuration to validate
  * @return 0 if valid, -1 if invalid
  */
@@ -73,21 +78,21 @@ int config_validate(const pulse_config_t *config);
 
 /**
  * Print configuration (for debugging)
- * 
+ *
  * @param config Configuration to print
  */
 void config_print(const pulse_config_t *config);
 
 /**
  * Free configuration resources
- * 
+ *
  * @param config Configuration to free
  */
 void config_free(pulse_config_t *config);
 
 /**
  * Parse strategy string to enum
- * 
+ *
  * @param strategy_str Strategy string
  * @return Strategy enum value
  */

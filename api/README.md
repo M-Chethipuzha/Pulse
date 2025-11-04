@@ -23,6 +23,7 @@ REST API for dynamic configuration and management of the Pulse load balancer.
 ## Example Usage
 
 ### Add a backend
+
 ```bash
 curl -X POST http://localhost:8081/api/backends \
   -H "Content-Type: application/json" \
@@ -30,11 +31,13 @@ curl -X POST http://localhost:8081/api/backends \
 ```
 
 ### List backends
+
 ```bash
 curl http://localhost:8081/api/backends
 ```
 
 ### Change strategy
+
 ```bash
 curl -X PUT http://localhost:8081/api/config/strategy \
   -H "Content-Type: application/json" \
@@ -42,11 +45,13 @@ curl -X PUT http://localhost:8081/api/config/strategy \
 ```
 
 ### Remove a backend
+
 ```bash
 curl -X DELETE http://localhost:8081/api/backends/10.0.0.5/8000
 ```
 
 ### Get metrics
+
 ```bash
 curl http://localhost:8081/metrics
 ```

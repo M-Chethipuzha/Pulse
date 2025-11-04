@@ -5,12 +5,14 @@ Thank you for considering contributing to Pulse! This document provides guidelin
 ## Development Setup
 
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/yourusername/pulse.git
    cd pulse
    ```
 
 2. Install dependencies:
+
    - GCC or Clang compiler
    - Make
    - Go 1.21+ (for API module)
@@ -35,6 +37,7 @@ pulse/
 ## Coding Standards
 
 ### C Code
+
 - Use 4 spaces for indentation
 - Follow Linux kernel coding style
 - Document all public functions
@@ -42,6 +45,7 @@ pulse/
 - Add error handling for all system calls
 
 ### Go Code
+
 - Follow standard Go conventions
 - Use `gofmt` for formatting
 - Add comments for exported functions
@@ -50,6 +54,7 @@ pulse/
 ## Making Changes
 
 1. Create a feature branch:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -57,6 +62,7 @@ pulse/
 2. Make your changes and test thoroughly
 
 3. Commit with descriptive messages:
+
    ```bash
    git commit -m "Add feature: description"
    ```
@@ -66,6 +72,7 @@ pulse/
 ## Testing
 
 Run tests before submitting:
+
 ```bash
 make test
 ```

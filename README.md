@@ -35,25 +35,33 @@ A lightweight, modular, event-driven reverse proxy and load balancer built from 
 ## ⚙️ Core Modules
 
 ### 1. pulse-core (C)
+
 Event-driven proxy engine with epoll-based async I/O
+
 - Round Robin, Least Connections, Weighted Routing algorithms
 - Reactor pattern for event handling
 - Connection pooling and keep-alive support
 
 ### 2. pulse-config (C)
+
 Configuration parser and validator
+
 - YAML/JSON configuration support
 - Hot reload capability
 - CLI management interface
 
 ### 3. pulse-health (C)
+
 Backend health monitoring
+
 - Periodic TCP/HTTP health checks
 - Graceful degradation for unhealthy nodes
 - Exponential backoff for retries
 
 ### 4. pulse-api (Go)
+
 REST API for dynamic reconfiguration
+
 - Add/remove backends at runtime
 - Change load-balancing strategies
 - Prometheus metrics endpoint
@@ -89,11 +97,13 @@ pulse/
 ## 🚀 Quick Start
 
 1. Build the project:
+
    ```bash
    make all
    ```
 
 2. Create a configuration file (`config.yaml`):
+
    ```yaml
    listeners:
      - port: 8080
@@ -121,6 +131,7 @@ See `docs/configuration.md` for detailed configuration options.
 ## 📊 Performance
 
 Built for high-performance with:
+
 - Epoll-based asynchronous I/O
 - Zero-copy data transfer where possible
 - Connection pooling and reuse

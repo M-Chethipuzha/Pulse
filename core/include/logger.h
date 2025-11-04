@@ -6,7 +6,8 @@
 /**
  * Log levels
  */
-typedef enum {
+typedef enum
+{
     LOG_LEVEL_DEBUG,
     LOG_LEVEL_INFO,
     LOG_LEVEL_WARN,
@@ -17,16 +18,17 @@ typedef enum {
 /**
  * Logger configuration
  */
-typedef struct {
-    log_level_t level;           // Minimum log level
-    char *log_file;              // Log file path (NULL for stdout)
-    int async_mode;              // Enable async logging
-    size_t buffer_size;          // Async buffer size
+typedef struct
+{
+    log_level_t level;  // Minimum log level
+    char *log_file;     // Log file path (NULL for stdout)
+    int async_mode;     // Enable async logging
+    size_t buffer_size; // Async buffer size
 } logger_config_t;
 
 /**
  * Initialize the logger
- * 
+ *
  * @param config Logger configuration
  * @return 0 on success, -1 on error
  */
@@ -34,7 +36,7 @@ int logger_init(logger_config_t *config);
 
 /**
  * Log a message
- * 
+ *
  * @param level Log level
  * @param format Printf-style format string
  * @param ... Format arguments
@@ -68,7 +70,7 @@ void logger_log(log_level_t level, const char *format, ...);
 
 /**
  * Flush async log buffer
- * 
+ *
  * @return 0 on success, -1 on error
  */
 int logger_flush(void);
