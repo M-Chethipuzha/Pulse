@@ -85,16 +85,19 @@ Pulse is a high-performance, event-driven load balancer built with a modular arc
 ### Request Processing Flow
 
 1. **Client Connection**
+
    ```
    Client → Listener → Event Loop → Accept Connection
    ```
 
 2. **Backend Selection**
+
    ```
    Event Loop → Balancer → Strategy Selection → Backend
    ```
 
 3. **Data Forwarding**
+
    ```
    Client → Proxy Buffer → Backend
    Backend → Proxy Buffer → Client
@@ -117,6 +120,7 @@ Pulse is a high-performance, event-driven load balancer built with a modular arc
 - Handles thousands of concurrent connections
 
 **Key Operations:**
+
 - `epoll_create1()` - Initialize epoll instance
 - `epoll_ctl()` - Register/modify file descriptors
 - `epoll_wait()` - Wait for events
@@ -127,13 +131,13 @@ Pulse is a high-performance, event-driven load balancer built with a modular arc
 
 Implements multiple algorithms:
 
-| Strategy | Use Case | Complexity |
-|----------|----------|------------|
-| Round Robin | Equal distribution | O(1) |
-| Least Connections | Load-based | O(n) |
-| Weighted | Priority routing | O(n) |
-| IP Hash | Session affinity | O(1) |
-| Random | Simple distribution | O(1) |
+| Strategy          | Use Case            | Complexity |
+| ----------------- | ------------------- | ---------- |
+| Round Robin       | Equal distribution  | O(1)       |
+| Least Connections | Load-based          | O(n)       |
+| Weighted          | Priority routing    | O(n)       |
+| IP Hash           | Session affinity    | O(1)       |
+| Random            | Simple distribution | O(1)       |
 
 ### 3. Proxy Engine
 
@@ -145,6 +149,7 @@ Implements multiple algorithms:
 - Connection state tracking
 
 **States:**
+
 - CONNECTING: Backend connection in progress
 - CONNECTED: Active proxy session
 - CLOSING: Graceful shutdown
@@ -160,6 +165,7 @@ Implements multiple algorithms:
 - Callback notifications on state changes
 
 **Check Types:**
+
 - TCP: Socket connection test
 - HTTP: GET request with 200 status validation
 
@@ -183,26 +189,31 @@ Implements multiple algorithms:
 ## Design Patterns Applied
 
 ### 1. Reactor Pattern
+
 **Purpose:** Handle multiple I/O operations efficiently
 **Implementation:** Event loop with epoll
 **Benefits:** High scalability, low latency
 
 ### 2. Strategy Pattern
+
 **Purpose:** Swappable load balancing algorithms
 **Implementation:** Function pointers in balancer
 **Benefits:** Extensibility, runtime selection
 
 ### 3. Observer Pattern
+
 **Purpose:** Health status notifications
 **Implementation:** Callbacks from health checker
 **Benefits:** Decoupling, event-driven updates
 
 ### 4. Factory Pattern
+
 **Purpose:** Create connection handlers
 **Implementation:** Connection creation based on protocol
 **Benefits:** Abstraction, maintainability
 
 ### 5. Facade Pattern
+
 **Purpose:** Unified management interface
 **Implementation:** REST API wrapper
 **Benefits:** Simplicity, hiding complexity
@@ -210,26 +221,31 @@ Implements multiple algorithms:
 ## Performance Considerations
 
 ### 1. Non-Blocking I/O
+
 - All sockets set to `O_NONBLOCK`
 - No blocking system calls in event loop
 - `EAGAIN`/`EWOULDBLOCK` handling
 
 ### 2. Edge-Triggered Epoll
+
 - More efficient than level-triggered
 - Reduces system call overhead
 - Requires proper buffer draining
 
 ### 3. Zero-Copy (Future)
+
 - `sendfile()` for static content
 - `splice()` for proxy forwarding
 - Memory-mapped I/O
 
 ### 4. Buffer Management
+
 - Pre-allocated buffers
 - Reusable buffer pools (planned)
 - Configurable sizes
 
 ### 5. Thread Model
+
 - Main thread: Event loop
 - Health checker: Separate thread
 - Async logging: Separate thread
@@ -238,11 +254,13 @@ Implements multiple algorithms:
 ## Scalability
 
 ### Vertical Scaling
+
 - Efficient memory usage
 - CPU cache-friendly data structures
 - Lock-free where possible
 
 ### Horizontal Scaling
+
 - Stateless design
 - Multiple instances behind DNS
 - Shared backend pool
@@ -250,11 +268,13 @@ Implements multiple algorithms:
 ## Security Considerations
 
 ### Current
+
 - Input validation
 - Buffer overflow protection
 - Resource limits
 
 ### Planned
+
 - TLS termination
 - Access control lists
 - Rate limiting
@@ -263,18 +283,21 @@ Implements multiple algorithms:
 ## Monitoring & Observability
 
 ### Metrics
+
 - Connection count
 - Request rate
 - Backend health
 - Latency percentiles
 
 ### Logging
+
 - Access logs
 - Error logs
 - Health check logs
 - Audit logs
 
 ### Prometheus Integration
+
 - `/metrics` endpoint
 - Counter, Gauge, Histogram metrics
 - Standard naming conventions
